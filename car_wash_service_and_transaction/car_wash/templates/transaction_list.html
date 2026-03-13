@@ -1,0 +1,172 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'transaction.css' %}">{% endblock %}
+
+{% block title %}
+    Car Wash System - Transactions
+{% endblock %}
+
+{% block content %}
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="{% static 'logo.jpg' %}" alt="Logo">
+      <span>A&amp;A Car Wash</span>
+    </div>
+    <nav>
+      <a href="{% url 'main' %}">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="{% url 'customer_list' %}">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/></svg>
+        Customers
+      </a>
+      <a href="{% url 'transaction_list' %}" class="active">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Transactions
+      </a>
+      <a href="/service/">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 105.93 19.07 10 10 0 0019.07 4.93z"/></svg>
+        New Service
+      </a>
+
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <h1>Transactions</h1>
+        <p>View and manage all car wash transactions.</p>
+      </div>
+      <a href="{% url 'transaction_new' %}" class="btn-add">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        New Transaction
+      </a>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Search by customer, plate, service...">
+      </div>
+      <select class="filter-select" id="statusFilter">
+        <option value="">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+      <span class="count-badge" id="countBadge">
+        {{ transactions|length }} transaction{{ transactions|length|pluralize }}
+      </span>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      {% if transactions %}
+      <table id="txTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Vehicle Plate</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in transactions %}
+          <tr id="row-{{ t.id }}" {% if t.id|stringformat:"s" == new_id %}class="new-row"{% endif %}>
+            <td style="color:#bbb; font-size:0.8rem;">{{ forloop.counter }}</td>
+            <td style="font-weight:600;">{{ t.customer.firstname }} {{ t.customer.lastname }}</td>
+            <td>{{ t.service.name }}</td>
+            <td>
+              <span style="font-family:monospace; background:#f4f6f9; padding:3px 8px; border-radius:4px; font-size:0.82rem;">
+                {{ t.vehicle_plate }}
+              </span>
+            </td>
+            <td style="font-weight:600; color:#004d7a;">₱{{ t.amount }}</td>
+            <td>
+              <span class="badge badge-{{ t.status }}">
+                {{ t.get_status_display }}
+              </span>
+            </td>
+            <td style="color:#888; font-size:0.82rem;">{{ t.date|date:"M d, Y" }}</td>
+            <td>
+              <a href="{% url 'transaction_detail' t.id %}" class="btn-view">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                View
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <p>No transactions yet. <a href="{% url 'transaction_new' %}" style="color:#004d7a; font-weight:600;">Record the first one.</a></p>
+      </div>
+      {% endif %}
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const searchInput  = document.getElementById('searchInput');
+  const statusFilter = document.getElementById('statusFilter');
+  const badge        = document.getElementById('countBadge');
+  const rows         = document.querySelectorAll('#txTable tbody tr');
+
+  function filterRows() {
+    const q      = searchInput.value.toLowerCase();
+    const status = statusFilter.value.toLowerCase();
+    let visible  = 0;
+
+    rows.forEach(row => {
+      const textMatch   = row.textContent.toLowerCase().includes(q);
+      const statusBadge = row.querySelector('.badge');
+      const statusMatch = !status || (statusBadge && statusBadge.textContent.trim().toLowerCase() === status);
+
+      const show = textMatch && statusMatch;
+      row.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+
+    badge.textContent = `${visible} transaction${visible !== 1 ? 's' : ''}`;
+  }
+
+  searchInput.addEventListener('input', filterRows);
+  statusFilter.addEventListener('change', filterRows);
+
+  // Scroll to and highlight new row
+  const newId = "{{ new_id }}";
+  if (newId) {
+    const newRow = document.getElementById('row-' + newId);
+    if (newRow) newRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+</script>
+
+{% endblock %}

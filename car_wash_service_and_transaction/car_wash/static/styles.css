@@ -1,0 +1,311 @@
+/* -------------------------------------------------- layout ---------------------------------------- */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  /* Unique layered background: gradient + image */
+  background: linear-gradient(135deg, rgba(0,77,122,0.9), rgba(0,168,204,0.9)),
+              url("logo.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* --------------------------------------------------- sidebar -------------------------------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    color: #333;
+  }
+
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 210px;
+    background: #004d7a;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-brand {
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .sidebar-brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .sidebar-brand span {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .sidebar nav {
+    padding: 12px 10px;
+    flex: 1;
+  }
+
+  .sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.88rem;
+    margin-bottom: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .sidebar nav a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+
+  .sidebar nav a.active {
+    background: #ffcc00;
+    color: #004d7a;
+    font-weight: 700;
+  }
+
+  .sidebar nav a svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+/*--------------------------------------------------- main content ------------------------------------- */
+.content {
+  flex: 1;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.9); 
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* -------------------------------------------------- dashboard ----------------------------------------- */
+.dashboard-card,
+.detail-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.dashboard-card h1,
+.detail-card h1 {
+  text-align: center;
+  color: #004d7a;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-section h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.dashboard-section a {
+  color: #004d7a;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.dashboard-section a:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------- logo -------------------------------- */
+.logo-wrapper {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  max-width: 100px;
+  border-radius: 50%;
+  height: auto;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* ------------------------------------------------------------- table -------------------------------- */
+table {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th {
+  background: #004d7a;
+  color: #fff;
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+tr:hover {
+  background: #e6f2ff;
+}
+
+td a {
+  color: #004d7a;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+td a:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------ buttons ------------------------------------------ */
+.btn-add {
+  display: inline-block;
+  background: #4a148c;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.btn-add:hover {
+  background: #6a1b9a;
+}
+
+.btn-back {
+  display: inline-block;
+  background: #ccc;
+  color: #333;
+  padding: 0.7rem 1.2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.btn-back:hover {
+  background: #999;
+  color: #fff;
+}
+
+/* ------------------------------------------------ forms ------------------------------------------ */
+.form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.form-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 500px;
+}
+
+.form-card h1 {
+  text-align: center;
+  color: #004d7a;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.btn-submit {
+  display: block;
+  width: 100%;
+  background: #4a148c;
+  color: #fff;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+  background: #6a1b9a;
+}
+
+/* ------------------------------------------------ responsive ------------------------------------------ */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    border-radius: 0;
+    text-align: center;
+  }
+  .sidebar ul li {
+    display: inline-block;
+    margin: 0 10px;
+  }
+  .content {
+    padding: 20px;
+  }
+  table {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar ul li {
+    display: block;
+    margin: 10px 0;
+  }
+  .btn-add, .btn-back {
+    width: 100%;
+    text-align: center;
+  }
+  table, th, td {
+    font-size: 0.8rem;
+  }
+}

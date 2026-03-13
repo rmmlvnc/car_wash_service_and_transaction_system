@@ -1,0 +1,78 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'main.css' %}">{% endblock %}
+
+{% block title %}Car Wash System - Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="{% static 'logo.jpg' %}" alt="Logo">
+      <span>A&amp;A Car Wash</span>
+    </div>
+    <nav>
+      <a href="/" class="active">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="/customer/">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M16 3.13a4 4 0 010 7.75"/><path d="M21 21v-2a4 4 0 00-3-3.87"/></svg>
+        Customers
+      </a>
+      <a href="/transactions/">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Transactions
+      </a>
+      <a href="/service/">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 105.93 19.07 10 10 0 0019.07 4.93z"/></svg>
+        New Service
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <div class="page-header">
+      <h1>A&amp;A Car Wash Service and Transaction System</h1>
+      <p>Welcome back — here's a quick overview of your system.</p>
+    </div>
+
+    <!-- Module Cards -->
+    <div class="cards">
+      <a href="/customer/" class="card">
+        <div class="card-icon blue">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/></svg>
+        </div>
+        <h3>Customers</h3>
+        <p>Manage your customer records and history.</p>
+        <span class="card-link">View List →</span>
+      </a>
+
+      <a href="/transactions/" class="card">
+        <div class="card-icon green">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </div>
+        <h3>Transactions</h3>
+        <p>Browse and manage all transaction records.</p>
+        <span class="card-link">View Records →</span>
+      </a>
+
+      <a href="/service/new/" class="card">
+        <div class="card-icon purple">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 105.93 19.07 10 10 0 0019.07 4.93z"/></svg>
+        </div>
+        <h3>Services</h3>
+        <p>Add and configure available wash services.</p>
+        <span class="card-link">Add New →</span>
+      </a>
+    </div>
+
+  </main>
+</div>
+{% endblock %}

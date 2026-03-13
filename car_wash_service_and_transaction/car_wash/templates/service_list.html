@@ -1,0 +1,141 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'service.css' %}">{% endblock %}
+
+{% block title %}
+    Car Wash System - Service List
+{% endblock %}
+
+{% block content %}
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="{% static 'logo.jpg' %}" alt="Logo">
+      <span>A&amp;A Car Wash</span>
+    </div>
+    <nav>
+      <a href="{% url 'main' %}">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="{% url 'customer_list' %}">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/></svg>
+        Customers
+      </a>
+      <a href="/transactions/">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Transactions
+      </a>
+      <a href="{% url 'service_list' %}" class="active">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 105.93 19.07 10 10 0 0019.07 4.93z"/></svg>
+        Services
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <h1>Services</h1>
+        <p>Manage all available car wash services.</p>
+      </div>
+      <a href="{% url 'service_new' %}" class="btn-add">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Add Service
+      </a>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Search services...">
+      </div>
+      <span class="count-badge" id="countBadge">
+        {{ service_list|length }} service{{ service_list|length|pluralize }}
+      </span>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      {% if service_list %}
+      <table id="serviceTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Service Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in service_list %}
+          <tr>
+            <td style="color:#bbb; font-size:0.8rem;">{{ forloop.counter }}</td>
+            <td style="font-weight:600;">{{ s.name }}</td>
+            <td style="color:#666;">{{ s.description|default:"—" }}</td>
+            <td style="font-weight:600; color:#004d7a;">₱{{ s.price }}</td>
+            <td>
+              {% if s.is_active %}
+                <span class="badge badge-active">Active</span>
+              {% else %}
+                <span class="badge badge-inactive">Inactive</span>
+              {% endif %}
+            </td>
+            <td>
+              <a href="{% url 'service_edit' s.id %}" class="btn-view">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Edit
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 105.93 19.07 10 10 0 0019.07 4.93z"/></svg>
+        <p>No services yet. <a href="{% url 'service_new' %}" style="color:#004d7a; font-weight:600;">Add the first one.</a></p>
+      </div>
+      {% endif %}
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const input = document.getElementById('searchInput');
+  const badge = document.getElementById('countBadge');
+  const rows  = document.querySelectorAll('#serviceTable tbody tr');
+
+  input.addEventListener('input', () => {
+    const q = input.value.toLowerCase();
+    let visible = 0;
+    rows.forEach(row => {
+      const match = row.textContent.toLowerCase().includes(q);
+      row.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    badge.textContent = `${visible} service${visible !== 1 ? 's' : ''}`;
+  });
+</script>
+
+{% endblock %}

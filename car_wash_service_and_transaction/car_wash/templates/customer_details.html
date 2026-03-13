@@ -1,0 +1,23 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}
+    Details of {{ customer_list.firstname }} {{ customer_list.lastname }}
+{% endblock %}
+
+{% block content %}
+<div class="detail-wrapper">
+    <div class="detail-card">
+        <h1>{{ customer_list.firstname }} {{ customer_list.middlename }} {{ customer_list.lastname }}</h1>
+
+        <div class="detail-info">
+            <p><strong>Address:</strong> {{ customer_list.address }}</p>
+            <p><strong>Contact Number:</strong> {{ customer_list.contactnumber }}</p>
+        </div>
+
+        <div class="back-btn-wrapper">
+            <a href="/customer" class="btn-back">← Back to Customers</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
